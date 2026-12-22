@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard - JobTracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">JobTracker</a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Find Jobs</a>
+      <a href="dashboard.html">My Dashboard</a>
+      <a href="auth.html" id="loginNav">Login</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2>My Application Dashboard</h2>
+
+    <!-- Status Counts -->
+    <div class="stats-row">
+      <div class="stat-box"><h3 id="countTotal">0</h3><p>Total</p></div>
+      <div class="stat-box"><h3 id="countWishlist">0</h3><p>Wishlist</p></div>
+      <div class="stat-box"><h3 id="countApplied">0</h3><p>Applied</p></div>
+      <div class="stat-box"><h3 id="countInterview">0</h3><p>Interview</p></div>
+      <div class="stat-box"><h3 id="countOffer">0</h3><p>Offer</p></div>
+      <div class="stat-box"><h3 id="countRejected">0</h3><p>Rejected</p></div>
+    </div>
+
+    <!-- Search saved applications + Add manual -->
+    <div class="filter-bar">
+      <input type="text" id="dashSearch" placeholder="Search saved applications..." oninput="renderDashboard()">
+      <button class="btn" onclick="showManualForm()">+ Add Manually</button>
+    </div>
+
+    <!-- Manual add form (hidden by default) -->
+    <div id="manualForm" style="display: none; background: white; padding: 16px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 18px;">
+      <h3 style="margin-bottom: 10px;">Add Application Manually</h3>
+      <div class="filter-bar" style="border: none; padding: 0; margin: 0;">
+        <input type="text" id="mTitle" placeholder="Job Title">
+        <input type="text" id="mCompany" placeholder="Company">
+        <input type="text" id="mLocation" placeholder="Location">
+        <input type="text" id="mUrl" placeholder="Application URL (optional)">
+        <select id="mStatus">
+          <option value="Wishlist">Wishlist</option>
+          <option value="Applied" selected>Applied</option>
+          <option value="Interview">Interview</option>
+          <option value="Offer">Offer</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+        <button class="btn" onclick="addManualApp()">Save</button>
+        <button class="btn btn-secondary" onclick="hideManualForm()">Close</button>
+      </div>
+    </div>
+
+    <!-- Applications Table -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Job Title</th>
+            <th>Company</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Notes</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="appsTableBody">
+          <tr><td colspan="6">Loading your applications...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    setupNav();
+    loadDashboard();
+  </script>
+</body>
+</html>

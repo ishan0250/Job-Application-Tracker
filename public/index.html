@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Application Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">JobTracker</a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Find Jobs</a>
+      <a href="dashboard.html">My Dashboard</a>
+      <a href="auth.html" id="loginNav">Login</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2>Live Job Listings</h2>
+    <p style="margin-bottom: 14px; color: #555; font-size: 14px;">
+      Jobs fetched live from Remotive and Arbeitnow APIs. Click Apply to open the employer site and track it.
+    </p>
+
+    <div class="filter-bar">
+      <input type="text" id="searchInput" placeholder="Search title or company...">
+      <input type="text" id="locationInput" placeholder="Location (e.g. Remote, USA)">
+      <select id="typeSelect">
+        <option value="">All Job Types</option>
+        <option value="full">Full-time</option>
+        <option value="part">Part-time</option>
+        <option value="contract">Contract</option>
+        <option value="intern">Internship</option>
+      </select>
+      <button class="btn" onclick="loadJobs()">Search</button>
+    </div>
+
+    <div id="jobsList" class="jobs-grid">
+      <p>Loading jobs...</p>
+    </div>
+  </div>
+
+  <!-- "Did you apply?" prompt modal -->
+  <div class="modal-overlay" id="applyModal">
+    <div class="modal-box">
+      <h3>Did you apply?</h3>
+      <p id="modalText">We opened the application page in a new tab. Do you want to save this job to your tracker?</p>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="btn" onclick="saveFromModal('Applied')">Yes, mark as Applied</button>
+        <button class="btn btn-secondary" onclick="saveFromModal('Wishlist')">Save to Wishlist</button>
+        <button class="btn btn-danger" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    setupNav();
+    loadJobs();
+  </script>
+</body>
+</html>
