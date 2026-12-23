@@ -1,63 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Job Application Tracker</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobTracker — Job Search Workspace</title>
+  <meta name="description" content="Aggregate jobs, track applications, prepare for interviews, and stay on top of follow-ups." />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('jt_theme');
+        var theme = saved === 'dark' || saved === 'light'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
 </head>
 <body>
+  <div id="app"></div>
+  <div id="toast-root" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <div id="modal-root"></div>
 
-  <nav>
-    <a href="index.html" class="logo">JobTracker</a>
-    <div class="nav-links" id="navLinks">
-      <a href="index.html">Find Jobs</a>
-      <a href="dashboard.html">My Dashboard</a>
-      <a href="auth.html" id="loginNav">Login</a>
-    </div>
-  </nav>
-
-  <div class="container">
-    <h2>Live Job Listings</h2>
-    <p style="margin-bottom: 14px; color: #555; font-size: 14px;">
-      Jobs fetched live from Remotive and Arbeitnow APIs. Click Apply to open the employer site and track it.
-    </p>
-
-    <div class="filter-bar">
-      <input type="text" id="searchInput" placeholder="Search title or company...">
-      <input type="text" id="locationInput" placeholder="Location (e.g. Remote, USA)">
-      <select id="typeSelect">
-        <option value="">All Job Types</option>
-        <option value="full">Full-time</option>
-        <option value="part">Part-time</option>
-        <option value="contract">Contract</option>
-        <option value="intern">Internship</option>
-      </select>
-      <button class="btn" onclick="loadJobs()">Search</button>
-    </div>
-
-    <div id="jobsList" class="jobs-grid">
-      <p>Loading jobs...</p>
-    </div>
-  </div>
-
-  <!-- "Did you apply?" prompt modal -->
-  <div class="modal-overlay" id="applyModal">
-    <div class="modal-box">
-      <h3>Did you apply?</h3>
-      <p id="modalText">We opened the application page in a new tab. Do you want to save this job to your tracker?</p>
-      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <button class="btn" onclick="saveFromModal('Applied')">Yes, mark as Applied</button>
-        <button class="btn btn-secondary" onclick="saveFromModal('Wishlist')">Save to Wishlist</button>
-        <button class="btn btn-danger" onclick="closeModal()">Cancel</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="app.js"></script>
-  <script>
-    setupNav();
-    loadJobs();
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.454.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.7/dist/purify.min.js" defer></script>
+  <script type="module" src="/js/app.js"></script>
 </body>
 </html>

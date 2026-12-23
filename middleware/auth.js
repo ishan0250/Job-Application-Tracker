@@ -1,21 +1,31 @@
 const jwt = require('jsonwebtoken');
+const mongoose = require('mongoose');
 
-function authMiddleware(req, res, next) {
-  const token = req.header('Authorization');
+function auth(req, res, next) {
+  const header = req.header('Authorization') || '';
+  const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
 
   if (!token) {
-    return res.status(401).json({ message: 'No token, please login first' });
+    return res.status(401).json({ message: 'Please log in first.' });
+  }
+
+  if (!process.env.JWT_SECRET) {
+    return res.status(500).json({ message: 'JWT_SECRET is missing on server.' });
   }
 
   try {
-    // remove "Bearer " if present
-    const actualToken = token.startsWith('Bearer ') ? token.slice(7) : token;
-    const decoded = jwt.verify(actualToken, process.env.JWT_SECRET);
-    req.user = decoded.id;
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    if (!decoded.userId || !mongoose.Types.ObjectId.isValid(decoded.userId)) {
+      return res.status(401).json({ message: 'Invalid token. Please log in again.' });
+    }
+    req.user = decoded.userId;
     next();
   } catch (err) {
-    res.status(401).json({ message: 'Invalid token' });
+    const msg = err.name === 'TokenExpiredError'
+      ? 'Session expired. Please log in again.'
+      : 'Invalid token. Please log in again.';
+    return res.status(401).json({ message: msg });
   }
 }
 
-module.exports = authMiddleware;
+module.exports = auth;
