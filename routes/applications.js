@@ -16,6 +16,7 @@ const PRIORITY_RANK = { High: 3, Medium: 2, Low: 1 };
 const MAX_ACTIVITY_ITEMS = 100;
 
 function getUserId(req) {
+  if (typeof req.user === 'string') return req.user;
   return req.user?._id || req.user?.id || req.userId;
 }
 
